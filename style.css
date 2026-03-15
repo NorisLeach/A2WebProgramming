@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    height: 100vh;
+    /* Un gradient subtil de la gri închis la negru */
+    background: radial-gradient(circle, #4c71c1 0%, #ffffff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 400px;
+    transform-style: preserve-3d;
+
+    margin: 200px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.center-dot{
+    width: 60px;
+    height: 60px;
+    background-color: #ff4757;
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.menu-item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #2f3542;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+
+    animation: bloom 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), width 0.3s ease, background-color 0.3s ease;
+}
+
+@keyframes bloom {
+    0% {
+        transform: rotate(var(--rot)) translate(0) rotate(calc(-1 * var(--rot))) scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: rotate(var(--rot)) translate(120px) rotate(calc(-1 * var(--rot))) scale(1);
+        opacity: 1;
+    }
+}
+
+.item-1 { --rot: 0deg;   animation-delay: 0.5s; }
+.item-2 { --rot: 60deg; animation-delay: 0.7s; }
+.item-3 { --rot: 120deg; animation-delay: 0.9s; }
+.item-4 { --rot: 180deg; animation-delay: 1.1s; }
+.item-5 { --rot: 240deg; animation-delay: 1.3s; }
+.item-6 { --rot: 300deg; animation-delay: 1.5s; }
+
+.item-1:hover, .item-2:hover, .item-3:hover, .item-4:hover, .item-5:hover, .item-6:hover {
+    width: 120px;
+    border-radius: 25px;
+    transform: rotate(var(--rot)) translate(140px) translateZ(100px) scale(1.1) rotate(calc(-1 * var(--rot)));
+    background-color: #41f43f;
+    z-index: 100;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+.menu-item .icon {
+    opacity: 1;
+    flex-shrink: 0;
+}
+
+.menu-item span:not(.icon) {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    transition: opacity 0.3s, width 0.3s;
+    white-space: nowrap;
+}
+
+.menu-item:hover span:not(.icon) {
+    opacity: 1;
+    width: auto;
+}
+
